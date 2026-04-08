@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📚 Sistema Escolar - Professora Ana Paula</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>📊 Painel da Professora</h1>
+        <p>Sistema de gerenciamento de alunos e atividades</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>👨‍🎓 Cadastrar Aluno</h3>
+          <span class="badge">Novo</span>
+        </div>
+        <div class="card-body">
+          <div class="input-group">
+            <input
+              type="text"
+              id="nomeAluno"
+              placeholder="Nome completo do aluno"
+            />
+            <button id="btnCadastrarAluno" class="btn-primary">
+              ➕ Cadastrar
+            </button>
+          </div>
+          <div id="alunosLista" class="alunos-lista"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>📝 Nova Atividade</h3>
+          <span class="badge">Avaliação</span>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>👤 Aluno</label>
+              <select id="alunoAtividade">
+                <option value="">Selecione um aluno</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>📚 Matéria</label>
+              <select id="materia">
+                <option value="">Selecione</option>
+                <option value="Matemática">📐 Matemática</option>
+                <option value="Português">📖 Português</option>
+                <option value="Ciências">🔬 Ciências</option>
+                <option value="História">🏛️ História</option>
+                <option value="Geografia">🌍 Geografia</option>
+                <option value="Inglês">🇺🇸 Inglês</option>
+                <option value="Artes">🎨 Artes</option>
+                <option value="Educação Física">⚽ Educação Física</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>✏️ Atividade</label>
+              <input
+                type="text"
+                id="titulo"
+                placeholder="Ex: Prova, Trabalho, Lista..."
+              />
+            </div>
+            <div class="form-field">
+              <label>⭐ Nota (0-10)</label>
+              <input
+                type="number"
+                id="nota"
+                placeholder="0 a 10"
+                step="0.1"
+                min="0"
+                max="10"
+              />
+            </div>
+          </div>
+          <button id="btnAdicionarAtividade" class="btn-success">
+            ✅ Adicionar Atividade
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>📊 Médias por Matéria</h3>
+          <span class="badge">Dashboard</span>
+        </div>
+        <div class="card-body">
+          <div id="mediasMaterias" class="medias-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>📋 Boletim / Atividades</h3>
+          <span class="badge" id="totalAtividades">0 atividades</span>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>👨‍🎓 Aluno</th>
+                <th>📚 Matéria</th>
+                <th>✏️ Atividade</th>
+                <th>⭐ Nota</th>
+                <th>🎯 Status</th>
+                <th>⚙️ Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabelaAtividades"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>🔍 Relatório Individual</h3>
+          <span class="badge">Filtro</span>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>👤 Filtrar por Aluno</label>
+              <select id="filtroAluno">
+                <option value="">Todos os alunos</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>📚 Filtrar por Matéria</label>
+              <select id="filtroMateria">
+                <option value="">Todas as matérias</option>
+                <option value="Matemática">📐 Matemática</option>
+                <option value="Português">📖 Português</option>
+                <option value="Ciências">🔬 Ciências</option>
+                <option value="História">🏛️ História</option>
+                <option value="Geografia">🌍 Geografia</option>
+                <option value="Inglês">🗽 Inglês</option>
+                <option value="Artes">🎨 Artes</option>
+                <option value="Educação Física">⚽ Educação Física</option>
+              </select>
+            </div>
+          </div>
+          <div id="relatorioIndividual" class="relatorio-individual"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="firebaseConfig.js"></script>
+    <script type="module" src="crud.js"></script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
